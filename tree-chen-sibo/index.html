@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>陈思博 · 圣诞快乐</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#04120c}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 38%,transparent 40%,rgba(0,0,0,.55) 100%)}
+header{position:fixed;top:0;left:0;right:0;text-align:center;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 0;pointer-events:none;z-index:3}
+.magic{letter-spacing:.55em;text-indent:.55em;font-size:12px;font-weight:600;color:#f5d98b;text-shadow:0 0 14px rgba(245,200,90,.8)}
+h1{margin:10px 0 0;font-size:clamp(30px,9vw,52px);font-weight:800;letter-spacing:.06em;line-height:1.25;background:linear-gradient(180deg,#fff8e1,#ffd970 55%,#e8a93d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,205,90,.55)) drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.sub{margin-top:6px;font-size:13px;color:rgba(220,245,230,.75);letter-spacing:.35em;text-indent:.35em}
+.hint{position:fixed;left:50%;transform:translateX(-50%);white-space:nowrap;bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center;font-size:12.5px;color:rgba(235,250,240,.92);letter-spacing:.12em;pointer-events:none;z-index:3;background:rgba(3,20,13,.55);padding:6px 14px;border-radius:999px;backdrop-filter:blur(4px)}
+.controls{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;gap:10px;justify-content:center;padding:14px 16px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+button{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid rgba(245,217,139,.55);background:rgba(8,40,28,.72);color:#ffe9b0;font-size:15px;font-weight:600;letter-spacing:.08em;backdrop-filter:blur(8px);cursor:pointer;font-family:inherit}
+button:active{transform:scale(.96);background:rgba(20,80,55,.85)}
+button.primary{background:linear-gradient(180deg,#b91c2e,#8f1220);border-color:rgba(255,180,180,.6);color:#fff;box-shadow:0 6px 24px rgba(185,28,46,.45)}
+/* 拍立得 */
+.polaroid{position:fixed;z-index:2;width:74px;padding:6px 6px 18px;background:#fdfbf5;border-radius:3px;box-shadow:0 10px 28px rgba(0,0,0,.55);pointer-events:none;opacity:.92}
+.polaroid .ph{height:62px;border-radius:2px;position:relative;overflow:hidden}
+.polaroid span{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:9px;color:#7a6a4f;letter-spacing:.15em}
+.p1{left:4%;top:26%;transform:rotate(-9deg);animation:float1 6s ease-in-out infinite}
+.p2{right:4%;top:34%;transform:rotate(8deg);animation:float2 7s ease-in-out infinite}
+.p3{left:6%;bottom:24%;transform:rotate(6deg);animation:float2 8s ease-in-out infinite;width:64px}
+.p3 .ph{height:52px}
+.ph.a{background:linear-gradient(180deg,#0b3d2a,#062018)}
+.ph.b{background:linear-gradient(180deg,#3a0d18,#16060c)}
+.ph.c{background:linear-gradient(180deg,#123a5c,#081c30)}
+.ph i{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:40px solid #17a06b;filter:drop-shadow(0 0 6px rgba(60,255,170,.7))}
+.ph i::after{content:"★";position:absolute;top:-14px;left:-7px;color:#ffd970;font-size:13px;text-shadow:0 0 8px #ffd970}
+.ph em{position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9) 1.5px,transparent 2px),radial-gradient(circle at 70% 20%,rgba(255,255,255,.8) 1.5px,transparent 2px),radial-gradient(circle at 55% 55%,rgba(255,217,112,.95) 2px,transparent 2.6px),radial-gradient(circle at 20% 70%,rgba(255,90,90,.95) 2px,transparent 2.6px),radial-gradient(circle at 82% 68%,rgba(255,217,112,.95) 2px,transparent 2.6px)}
+@keyframes float1{0%,100%{margin-top:0}50%{margin-top:-14px}}
+@keyframes float2{0%,100%{margin-top:0}50%{margin-top:12px}}
+@media (max-width:380px){.polaroid{width:60px}.polaroid .ph{height:50px}.p3{display:none}}
+/* 祝福卡 */
+.overlay{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;background:rgba(2,10,6,.72);backdrop-filter:blur(6px);padding:24px}
+.overlay.open{display:flex}
+.card{max-width:360px;width:100%;text-align:center;background:linear-gradient(165deg,#0d3a28,#062017 60%,#3a0d18);border:1px solid rgba(245,217,139,.65);border-radius:22px;padding:38px 28px 30px;box-shadow:0 24px 70px rgba(0,0,0,.7),0 0 44px rgba(245,200,90,.22);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.8) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.card .star{font-size:40px;color:#ffd970;text-shadow:0 0 24px #ffd970;line-height:1}
+.card h2{margin:14px 0 4px;font-size:30px;letter-spacing:.08em;color:#ffe9b0}
+.card .en{letter-spacing:.4em;text-indent:.4em;font-size:11px;color:rgba(245,217,139,.8)}
+.card p{margin:18px 0 4px;font-size:15.5px;line-height:1.9;color:rgba(240,250,244,.92)}
+.card button{margin-top:24px;width:100%}
+@media (prefers-reduced-motion:reduce){.polaroid{animation:none}.card{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div class="vignette"></div>
+
+<div class="polaroid p1"><div class="ph a"><em></em><i></i></div><span>MERRY</span></div>
+<div class="polaroid p2"><div class="ph b"><em></em><i></i></div><span>CHRISTMAS</span></div>
+<div class="polaroid p3"><div class="ph c"><em></em><i></i></div><span>12 · 25</span></div>
+
+<header>
+  <div class="magic">MAGIC CHRISTMAS</div>
+  <h1>陈思博，圣诞快乐</h1>
+  <div class="sub">愿 所 有 美 好 如 期 而 至</div>
+</header>
+
+<div class="hint" id="hint">手指滑动旋转 · 点一下圣诞树试试</div>
+
+<div class="controls">
+  <button id="toggleBtn" type="button">展开星系</button>
+  <button id="cardBtn" class="primary" type="button">祝福卡</button>
+  <button id="colorBtn" type="button">换彩灯</button>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="card">
+    <div class="star">★</div>
+    <h2>陈思博，圣诞快乐</h2>
+    <div class="en">MERRY CHRISTMAS</div>
+    <p>陈思博，愿你这个冬天有暖光、有好运，<br>想见的人都在身边，<br>想要的都慢慢实现。</p>
+    <button id="closeBtn" class="primary" type="button">收下祝福</button>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var canvas=document.getElementById("scene"),ctx=canvas.getContext("2d");
+var W=0,H=0,DPR=1,cx=0,cy=0,scale=1;
+function resize(){
+  DPR=Math.min(window.devicePixelRatio||1,2);
+  W=window.innerWidth;H=window.innerHeight;
+  canvas.width=W*DPR;canvas.height=H*DPR;
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  cx=W/2;cy=H*0.56;scale=Math.min(W/340,(H-220)/400);if(scale<0.5)scale=0.5;
+}
+window.addEventListener("resize",resize);resize();
+
+var palettes=[
+  ["#ffd970","#ff5a5a","#fff3c4","#ffb347"],
+  ["#ff6ec7","#7ee8fa","#c39bff","#ffe66d"],
+  ["#7ee8fa","#eaf6ff","#5ab0ff","#b8ffe0"],
+  ["#ff5a5a","#ff9f43","#ffd970","#ff6ec7","#7ee8fa","#8dff7a"]
+];
+var paletteIdx=0;
+
+function rand(a,b){return a+Math.random()*(b-a)}
+var particles=[],i,t,a,r;
+var N=1500;
+for(i=0;i<N;i++){
+  t=Math.pow(Math.random(),0.82);            // 0 树顶 -> 1 树底
+  a=Math.random()*Math.PI*2;
+  r=(6+t*118)*Math.sqrt(Math.random());
+  var kind=Math.random();
+  var ga=Math.random()*Math.PI*2, gr=18+Math.pow(Math.random(),0.55)*185;
+  particles.push({
+    tx:Math.cos(a)*r, ty:-185+t*330, tz:Math.sin(a)*r,
+    gx:Math.cos(ga)*gr, gy:rand(-14,14)+(gr*0.10)*rand(-1,1), gz:Math.sin(ga)*gr*0.62,
+    size:kind<0.055?rand(3.2,5.2):rand(0.9,2.4),
+    bauble:kind<0.055,
+    light:kind>=0.055&&kind<0.20,
+    ci:Math.floor(Math.random()*6),
+    phase:Math.random()*Math.PI*2,
+    speed:rand(1.2,3.2)
+  });
+}
+// 金色螺旋光带
+var spiral=[];
+for(i=0;i<340;i++){
+  t=i/339;a=t*Math.PI*2*5.2;r=10+t*122;
+  spiral.push({tx:Math.cos(a)*r,ty:-178+t*322,tz:Math.sin(a)*r,
+    gx:Math.cos(a*1.7)*(30+t*140),gy:rand(-6,6),gz:Math.sin(a*1.7)*(30+t*140)*0.62,
+    phase:Math.random()*Math.PI*2});
+}
+// 雪花
+var snow=[];
+for(i=0;i<130;i++)snow.push({x:Math.random(),y:Math.random(),s:rand(0.8,2.8),v:rand(0.012,0.045),ph:Math.random()*6.28});
+
+var rotY=0,velY=0.0035,morph=0,morphTarget=0,time=0;
+var toggleBtn=document.getElementById("toggleBtn"),hint=document.getElementById("hint");
+function setMorph(v){
+  morphTarget=v;
+  toggleBtn.textContent=v?"收拢成树":"展开星系";
+  hint.textContent=v?"点一下，星系收拢成圣诞树":"手指滑动旋转 · 点一下圣诞树试试";
+}
+toggleBtn.addEventListener("click",function(){setMorph(morphTarget?0:1)});
+
+document.getElementById("colorBtn").addEventListener("click",function(){
+  paletteIdx=(paletteIdx+1)%palettes.length;
+});
+var overlay=document.getElementById("overlay");
+document.getElementById("cardBtn").addEventListener("click",function(){overlay.classList.add("open")});
+document.getElementById("closeBtn").addEventListener("click",function(){overlay.classList.remove("open")});
+overlay.addEventListener("click",function(e){if(e.target===overlay)overlay.classList.remove("open")});
+
+// 触摸 / 鼠标：滑动旋转，点按切换
+var dragging=false,lastX=0,downX=0,downY=0,downT=0,moved=0;
+canvas.addEventListener("pointerdown",function(e){
+  dragging=true;lastX=downX=e.clientX;downY=e.clientY;downT=Date.now();moved=0;
+});
+window.addEventListener("pointermove",function(e){
+  if(!dragging)return;
+  var dx=e.clientX-lastX;lastX=e.clientX;
+  moved+=Math.abs(dx)+Math.abs(e.clientY-downY)*0.2;
+  rotY+=dx*0.008;velY=dx*0.0006;
+});
+window.addEventListener("pointerup",function(e){
+  if(!dragging)return;dragging=false;
+  if(Date.now()-downT<350&&Math.abs(e.clientX-downX)<10&&Math.abs(e.clientY-downY)<10){
+    setMorph(morphTarget?0:1);
+  }
+});
+document.addEventListener("touchmove",function(e){e.preventDefault()},{passive:false});
+
+function project(x,y,z){
+  var cos=Math.cos(rotY),sin=Math.sin(rotY);
+  var rx=x*cos-z*sin,rz=x*sin+z*cos;
+  var tilt=0.32,ry=y*Math.cos(tilt)-rz*Math.sin(tilt),rz2=y*Math.sin(tilt)+rz*Math.cos(tilt);
+  var f=620/(620+rz2);
+  return{x:cx+rx*scale*f,y:cy+ry*scale*f,f:f,z:rz2};
+}
+function drawStar(x,y,R,rot,alpha){
+  ctx.save();ctx.translate(x,y);ctx.rotate(rot);
+  ctx.beginPath();
+  for(var k=0;k<10;k++){
+    var rr=k%2?R*0.45:R,ang=-Math.PI/2+k*Math.PI/5;
+    var px=Math.cos(ang)*rr,py=Math.sin(ang)*rr;
+    if(k===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+  }
+  ctx.closePath();
+  ctx.shadowColor="rgba(255,210,90,.95)";ctx.shadowBlur=26;
+  ctx.fillStyle="rgba(255,217,112,"+alpha+")";ctx.fill();
+  ctx.restore();
+}
+
+function frame(){
+  time+=0.016;
+  if(!dragging){rotY+=velY;velY+=(0.0035-velY)*0.02}
+  morph+=(morphTarget-morph)*0.045;
+  var m=morph*morph*(3-2*morph); // smoothstep
+
+  var g=ctx.createRadialGradient(cx,cy-40,40,cx,cy,Math.max(W,H)*0.75);
+  g.addColorStop(0,"#0a2e1f");g.addColorStop(0.55,"#051a11");g.addColorStop(1,"#020a06");
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+
+  // 地面光晕
+  var gg=ctx.createRadialGradient(cx,cy+168*scale,4,cx,cy+168*scale,150*scale);
+  gg.addColorStop(0,"rgba(50,220,150,"+(0.20*(1-m)+0.06)+")");gg.addColorStop(1,"rgba(50,220,150,0)");
+  ctx.fillStyle=gg;
+  ctx.beginPath();ctx.ellipse(cx,cy+168*scale,150*scale,30*scale,0,0,6.283);ctx.fill();
+
+  var pal=palettes[paletteIdx];
+  var draw=[];
+  var j,p,x,y,z,pr;
+  for(j=0;j<particles.length;j++){
+    p=particles[j];
+    x=p.tx+(p.gx-p.tx)*m;y=p.ty+(p.gy-p.ty)*m;z=p.tz+(p.gz-p.tz)*m;
+    pr=project(x,y,z);draw.push({p:p,pr:pr,sp:false});
+  }
+  for(j=0;j<spiral.length;j++){
+    p=spiral[j];
+    x=p.tx+(p.gx-p.tx)*m;y=p.ty+(p.gy-p.ty)*m;z=p.tz+(p.gz-p.tz)*m;
+    pr=project(x,y,z);draw.push({p:p,pr:pr,sp:true});
+  }
+  draw.sort(function(A,B){return B.pr.z-A.pr.z});
+
+  ctx.globalCompositeOperation="lighter";
+  for(j=0;j<draw.length;j++){
+    var d=draw[j];p=d.p;pr=d.pr;
+    var tw=0.55+0.45*Math.sin(time*(p.speed||2)+p.phase);
+    if(d.sp){
+      var sr=(1.5+0.9*Math.sin(time*3+p.phase))*pr.f*scale;
+      ctx.beginPath();ctx.arc(pr.x,pr.y,Math.max(sr,0.4),0,6.283);
+      ctx.fillStyle="rgba(255,205,90,"+(0.75*pr.f)+")";ctx.fill();
+    }else if(p.bauble){
+      var br=p.size*pr.f*scale;
+      var col=pal[p.ci%pal.length];
+      ctx.globalAlpha=0.22;ctx.beginPath();ctx.arc(pr.x,pr.y,br*2.1,0,6.283);
+      ctx.fillStyle=col;ctx.fill();ctx.globalAlpha=1;
+      ctx.beginPath();ctx.arc(pr.x,pr.y,br,0,6.283);
+      ctx.fillStyle=col;ctx.fill();
+      ctx.beginPath();ctx.arc(pr.x-br*0.35,pr.y-br*0.35,br*0.32,0,6.283);
+      ctx.fillStyle="rgba(255,255,255,.85)";ctx.fill();
+    }else if(p.light){
+      var lr=p.size*1.5*pr.f*scale*(0.8+0.4*tw);
+      var lc=pal[p.ci%pal.length];
+      ctx.fillStyle=lc;ctx.globalAlpha=0.16*tw;
+      ctx.beginPath();ctx.arc(pr.x,pr.y,Math.max(lr*2.6,1),0,6.283);ctx.fill();
+      ctx.globalAlpha=0.45+0.55*tw;
+      ctx.beginPath();ctx.arc(pr.x,pr.y,Math.max(lr,0.5),0,6.283);ctx.fill();
+      ctx.globalAlpha=1;
+    }else{
+      var er=p.size*pr.f*scale;
+      var depth=Math.max(0.25,Math.min(1,pr.f));
+      ctx.beginPath();ctx.arc(pr.x,pr.y,Math.max(er,0.4),0,6.283);
+      ctx.fillStyle="rgba("+(30+40*tw|0)+","+(200+40*tw|0)+","+(130+50*tw|0)+","+(0.55*depth+0.3*tw*depth)+")";
+      ctx.fill();
+    }
+  }
+  ctx.globalCompositeOperation="source-over";
+
+  // 树顶星星（展开时飞到星系中心上方）
+  var starP=project(0,-208+150*m,0);
+  var pulse=1+0.10*Math.sin(time*2.4);
+  drawStar(starP.x,starP.y,17*scale*pulse*Math.max(starP.f,0.6),Math.sin(time*0.8)*0.12,0.95);
+
+  // 雪花
+  ctx.fillStyle="rgba(255,255,255,.85)";
+  for(j=0;j<snow.length;j++){
+    var s=snow[j];
+    s.y+=s.v*0.016;if(s.y>1.02){s.y=-0.02;s.x=Math.random()}
+    var sx=(s.x+Math.sin(time*0.7+s.ph)*0.008)*W,sy=s.y*H;
+    ctx.globalAlpha=0.35+0.5*Math.abs(Math.sin(time+s.ph));
+    ctx.beginPath();ctx.arc(sx,sy,s.s,0,6.283);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
